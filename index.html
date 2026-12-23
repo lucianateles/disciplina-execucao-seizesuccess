@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disciplina de execução em customer — Seize Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    /* Cabeçalho com logo */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #E5E5E5;
+      margin-bottom: 56px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #111111;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      background: #111111;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.04em;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-text strong {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .brand-text span {
+      font-size: 11px;
+      color: #555555;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .header-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111111;
+      text-decoration: none;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 2px;
+    }
+    .header-link:hover { color: #555555; border-color: #555555; }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 64px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #555555;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+    }
+    .lead {
+      font-size: 18px;
+      color: #555555;
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #111111;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 18px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid #111111;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-download:hover {
+      background-color: #333333;
+      transform: translateY(-1px);
+    }
+    .btn-download svg {
+      width: 18px;
+      height: 18px;
+    }
+    .meta-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #555555;
+    }
+
+    /* Destaque atividades práticas */
+    .highlight-box {
+      background-color: #F2F2F2;
+      padding: 36px 32px;
+      margin-bottom: 64px;
+      border-left: 4px solid #111111;
+    }
+    .highlight-box h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .highlight-box p {
+      font-size: 15px;
+      color: #333333;
+      margin-bottom: 20px;
+    }
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      list-style: none;
+    }
+    .activities-grid li {
+      background: #FFFFFF;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      border: 1px solid #E5E5E5;
+    }
+    .activities-grid li strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+      color: #111111;
+    }
+    .activities-grid li span {
+      color: #555555;
+      font-size: 12.5px;
+    }
+
+    /* Sumário */
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+    .chapters {
+      list-style: none;
+      border-top: 1px solid #111111;
+      margin-bottom: 64px;
+    }
+    .chapters li {
+      display: flex;
+      gap: 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid #E5E5E5;
+      font-size: 15px;
+    }
+    .chap-num {
+      font-weight: 700;
+      color: #555555;
+      min-width: 28px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cartão de contato / LinkedIn em destaque */
+    .author-card {
+      background-color: #111111;
+      color: #FFFFFF;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .author-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .author-info h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .author-info p {
+      font-size: 14px;
+      color: #CCCCCC;
+      max-width: 480px;
+    }
+    .btn-linkedin {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #FFFFFF;
+      color: #111111;
+      text-decoration: none;
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: opacity 0.2s ease;
+    }
+    .btn-linkedin:hover { opacity: 0.88; }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #333333;
+      font-size: 14px;
+    }
+    .contact-item {
+      color: #FFFFFF;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .contact-item span { color: #AAAAAA; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-item:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 28px 18px 56px; }
+      header { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 40px; }
+      .highlight-box, .author-card { padding: 26px 20px; }
+      .btn-download { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <!-- Se quiser usar a imagem do seu logo, substitua a div .brand-mark abaixo por: <img src="./logo-seize.png" alt="Seize Success" style="height:40px;width:auto;"> -->
+        <div class="brand-mark">S</div>
+        <div class="brand-text">
+          <strong>Seize Success</strong>
+          <span>Estratégia &amp; Execução</span>
+        </div>
+      </a>
+      <a class="header-link" href="https://www.linkedin.com/in/lucianateles" target="_blank" rel="noopener">
+        LinkedIn /in/lucianateles
+      </a>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Guia prático de operação e liderança</span>
+      <h1>Disciplina de execução em customer</h1>
+      <p class="lead">
+        Como sair do piloto automático, eliminar o desperdício operacional e construir rotinas de alto impacto em Customer Success, Onboarding, Customer Education e Suporte.
+      </p>
+      <a class="btn-download" href="./ebook.pdf" download="Disciplina-de-execucao-em-customer-Seize-Success.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Baixar e-book gratuito (PDF)
+      </a>
+      <p class="meta-note">34 páginas · 8 capítulos · Caderno com 8 atividades práticas para equipes e plano de 90 dias.</p>
+    </section>
+
+    <section class="highlight-box">
+      <h2>Pronto para levar para a reunião de segunda-feira</h2>
+      <p>
+        Além dos fundamentos de Lean, 4DX, Teoria das Restrições, IA intencional e liderança, o material traz um <strong>caderno completo com 8 atividades práticas</strong> prontas para rodar em workshops, rituais de time ou alinhamentos de operação:
+      </p>
+      <ul class="activities-grid">
+        <li><strong>01. O peso que carregamos</strong><span>15 min · Corte de esforço sem valor</span></li>
+        <li><strong>02. Auditoria começo, meio e fim</strong><span>20 min · Critérios de entrada e saída</span></li>
+        <li><strong>03. Matriz de foco Lean</strong><span>15 min · O que cortar, repassar e priorizar</span></li>
+        <li><strong>04. Canvas de otimização</strong><span>20 min · Diagnóstico antes da ferramenta</span></li>
+        <li><strong>05. Pré-mortem da conta</strong><span>25 min · Antecipação de risco de churn</span></li>
+        <li><strong>06. Escalação em 5W2H</strong><span>20 min · Problema completo com proposta</span></li>
+        <li><strong>07. Placar do time</strong><span>30 min · MCI e cadência semanal</span></li>
+        <li><strong>08. Isso ainda deveria existir?</strong><span>25 min · Revisão crítica de rotinas</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">O que você vai encontrar no e-book</h2>
+      <ul class="chapters">
+        <li><span class="chap-num">01</span><span>A era da maturidade e o fim do modo super-herói</span></li>
+        <li><span class="chap-num">02</span><span>Modelo operacional: brigada no backstage, concierge no frontstage</span></li>
+        <li><span class="chap-num">03</span><span>Mentalidade enxuta (Lean) e custo de servir na prática</span></li>
+        <li><span class="chap-num">04</span><span>Além do Lean: 4DX, teoria das restrições, JTBD e começo-meio-fim</span></li>
+        <li><span class="chap-num">05</span><span>Tecnologia e inteligência artificial com intencionalidade</span></li>
+        <li><span class="chap-num">06</span><span>Caderno de atividades práticas para equipes</span></li>
+        <li><span class="chap-num">07</span><span>O modelo de gestão que a execução pede</span></li>
+        <li><span class="chap-num">08</span><span>Plano de 90 dias para implantar a disciplina no seu time</span></li>
+      </ul>
+    </section>
+
+    <section class="author-card">
+      <div class="author-top">
+        <div class="author-info">
+          <h2>Luciana Teles</h2>
+          <p>
+            Diretora de Clientes na CRMBonus, fundadora da Seize Success e docente de pós-graduação em CS e CX. Conecte-se para trocar ideias sobre operação enxuta, IA e liderança.
+          </p>
+        </div>
+        <a class="btn-linkedin" href="https://www.linkedin.com/in/lucianateles" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+          Conectar no LinkedIn
+        </a>
+      </div>
+      <div class="contact-row">
+        <a class="contact-item" href="https://wa.me/5511986256320" target="_blank" rel="noopener">
+          <span>WhatsApp</span> (11) 98625-6320
+        </a>
+        <a class="contact-item" href="mailto:lucianarteles@gmail.com">
+          <span>E-mail</span> lucianarteles@gmail.com
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Seize Success · Estratégia. Conexão. Propósito. Resultados.
+    </footer>
+  </div>
+</body>
+</html>
